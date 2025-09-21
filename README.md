@@ -76,18 +76,25 @@ gufeng-website/
 
 ## 📄 许可证
 
-本项目采用 MIT 许可证，详见 [LICENSE](LICENSE) 文件。
+本项目采用 MIT 许可证 - 查看 [LICENSE](LICENSE) 文件了解详情
 
-## 🤝 贡献
+## ⚠️ 免责声明
 
-欢迎提交 Issue 和 Pull Request 来改进这个项目！
+本项目仅供学习交流使用，请遵守相关法律法规和平台规则。使用者需自行承担使用风险。
 
 ## 📞 联系方式
 
-如有问题或建议，请通过以下方式联系：
-- 提交 GitHub Issue
-- 发送邮件至项目维护者
+- 作者: 凡人
+- 公众号：凡人的AI工具箱
+- 项目地址: [https://github.com/gccc40684/DOUYIN-VIDEO-DOWNLOAD](https://github.com/gccc40684/DOUYIN-VIDEO-DOWNLOAD)
+  <img width="442" height="422" alt="image" src="https://github.com/user-attachments/assets/68095a1c-74ee-4343-ae8f-004e9c84d562" />
+
+## 🙏 致谢
+
+感谢所有为开源社区做出贡献的开发者们！
 
 ---
+
+⭐ 如果这个项目对您有帮助，请给个Star支持一下！
 
 **传承千年文化 · 赐您吉祥好名** 🌸
