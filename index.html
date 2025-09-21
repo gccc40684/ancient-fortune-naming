@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>古风运势起名网</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- 网站头部 -->
+        <header class="header">
+            <h1 class="title">古风运势起名网</h1>
+            <p class="subtitle">传承千年文化 · 赐您吉祥好名</p>
+        </header>
+
+        <!-- 导航菜单 -->
+        <nav class="navigation">
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <a href="#naming" class="nav-link active" data-section="naming">起名器</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#fortune-today" class="nav-link" data-section="fortune-today">今日运势</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#constellation" class="nav-link" data-section="constellation">星座运势</a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- 主要内容区域 -->
+        <main class="main-content">
+            <!-- 起名器模块 -->
+            <section id="naming" class="section active">
+                <div class="section-header">
+                    <h2 class="section-title">中文起名器</h2>
+                    <p class="section-desc">根据姓氏、性别、喜好字为您的宝贝起一个寓意美好的名字</p>
+                </div>
+
+                <div class="naming-form">
+                    <div class="form-group">
+                        <label for="surname">姓氏：</label>
+                        <input type="text" id="surname" placeholder="请输入姓氏" maxlength="2">
+                    </div>
+
+                    <div class="form-group">
+                        <label>性别：</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="gender" value="male" checked>
+                                <span class="radio-text">男孩</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="gender" value="female">
+                                <span class="radio-text">女孩</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="keyword">期望字：</label>
+                        <input type="text" id="keyword" placeholder="输入希望包含的字（可选）" maxlength="5">
+                    </div>
+
+                    <button class="btn btn-primary" onclick="generateName()">开始起名</button>
+                </div>
+
+                <div id="naming-result" class="result-container" style="display: none;">
+                    <h3>推荐姓名</h3>
+                    <div id="name-list" class="name-list"></div>
+                </div>
+            </section>
+
+            <!-- 今日运势模块 -->
+            <section id="fortune-today" class="section">
+                <div class="section-header">
+                    <h2 class="section-title">今日运势</h2>
+                    <p class="section-desc">根据今日农历查看您的运势指数</p>
+                </div>
+
+                <div class="fortune-today-content">
+                    <div class="date-info">
+                        <div id="current-date" class="current-date"></div>
+                        <div id="lunar-date" class="lunar-date"></div>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="getTodayFortune()">查看今日运势</button>
+
+                    <div id="today-fortune-result" class="fortune-result" style="display: none;">
+                        <div class="fortune-item">
+                            <span class="fortune-label">综合运势：</span>
+                            <div class="fortune-stars" id="overall-fortune"></div>
+                        </div>
+                        <div class="fortune-item">
+                            <span class="fortune-label">爱情运势：</span>
+                            <div class="fortune-stars" id="love-fortune"></div>
+                        </div>
+                        <div class="fortune-item">
+                            <span class="fortune-label">财运：</span>
+                            <div class="fortune-stars" id="money-fortune"></div>
+                        </div>
+                        <div class="fortune-item">
+                            <span class="fortune-label">事业运势：</span>
+                            <div class="fortune-stars" id="career-fortune"></div>
+                        </div>
+                        <div class="fortune-advice">
+                            <h4>今日建议：</h4>
+                            <p id="today-advice"></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 星座运势模块 -->
+            <section id="constellation" class="section">
+                <div class="section-header">
+                    <h2 class="section-title">星座运势</h2>
+                    <p class="section-desc">选择您的星座，查看本月、本季度和本年的运势</p>
+                </div>
+
+                <div class="constellation-content">
+                    <div class="constellation-selector">
+                        <label for="constellation-select">选择星座：</label>
+                        <select id="constellation-select">
+                            <option value="">请选择星座</option>
+                            <option value="aries">白羊座</option>
+                            <option value="taurus">金牛座</option>
+                            <option value="gemini">双子座</option>
+                            <option value="cancer">巨蟹座</option>
+                            <option value="leo">狮子座</option>
+                            <option value="virgo">处女座</option>
+                            <option value="libra">天秤座</option>
+                            <option value="scorpio">天蝎座</option>
+                            <option value="sagittarius">射手座</option>
+                            <option value="capricorn">摩羯座</option>
+                            <option value="aquarius">水瓶座</option>
+                            <option value="pisces">双鱼座</option>
+                        </select>
+                    </div>
+
+                    <div class="period-selector">
+                        <button class="period-btn active" data-period="month">本月运势</button>
+                        <button class="period-btn" data-period="quarter">本季度运势</button>
+                        <button class="period-btn" data-period="year">本年运势</button>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="getConstellationFortune()">查看运势</button>
+
+                    <div id="constellation-result" class="constellation-result" style="display: none;">
+                        <h3 id="constellation-period-title"></h3>
+                        <div class="constellation-fortune">
+                            <div class="fortune-item">
+                                <span class="fortune-label">综合运势：</span>
+                                <div class="fortune-stars" id="const-overall"></div>
+                            </div>
+                            <div class="fortune-item">
+                                <span class="fortune-label">爱情运势：</span>
+                                <div class="fortune-stars" id="const-love"></div>
+                            </div>
+                            <div class="fortune-item">
+                                <span class="fortune-label">财运：</span>
+                                <div class="fortune-stars" id="const-money"></div>
+                            </div>
+                            <div class="fortune-item">
+                                <span class="fortune-label">事业运势：</span>
+                                <div class="fortune-stars" id="const-career"></div>
+                            </div>
+                            <div class="constellation-advice">
+                                <h4>运势分析：</h4>
+                                <p id="constellation-advice"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 网站底部 -->
+        <footer class="footer">
+            <p>&copy; 2024 古风运势起名网 · 传承文化 · 祈福纳祥</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

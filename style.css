@@ -1,0 +1,782 @@
+/* 重置样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 根元素样式 */
+:root {
+    --primary-color: #8B4513; /* 深褐色 */
+    --secondary-color: #DAA520; /* 金色 */
+    --accent-color: #DC143C; /* 中国红 */
+    --text-color: #2F2F2F; /* 深灰色文字 */
+    --bg-color: #FFF8DC; /* 米白背景 */
+    --card-bg: #FFFEF7; /* 卡片背景 */
+    --border-color: #D4AF37; /* 金色边框 */
+    --shadow-color: rgba(139, 69, 19, 0.1); /* 阴影色 */
+}
+
+body {
+    font-family: 'Noto Serif SC', serif;
+    background: linear-gradient(135deg, #FFF8DC 0%, #F5F5DC 100%);
+    color: var(--text-color);
+    line-height: 1.6;
+    min-height: 100vh;
+    background-attachment: fixed;
+}
+
+/* 容器样式 */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px var(--shadow-color);
+    margin-top: 20px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(10px);
+}
+
+/* 头部样式 */
+.header {
+    text-align: center;
+    padding: 40px 0;
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    position: relative;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 4px;
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    border-radius: 2px;
+}
+
+.title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: var(--primary-color);
+    opacity: 0.8;
+}
+
+/* 导航样式 */
+.navigation {
+    margin: 30px 0;
+    padding: 0 20px;
+}
+
+.nav-list {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.nav-item {
+    background: var(--card-bg);
+    border-radius: 25px;
+    box-shadow: 0 4px 15px var(--shadow-color);
+    transition: all 0.3s ease;
+}
+
+.nav-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--shadow-color);
+}
+
+.nav-link {
+    display: block;
+    padding: 15px 30px;
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: 500;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.nav-link.active,
+.nav-link:hover {
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    transform: scale(1.05);
+}
+
+/* 主要内容区域 */
+.main-content {
+    min-height: 500px;
+}
+
+.section {
+    display: none;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 30px;
+    background: var(--card-bg);
+    border-radius: 15px;
+    border: 2px solid var(--border-color);
+    box-shadow: 0 4px 15px var(--shadow-color);
+}
+
+.section-title {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    border-radius: 2px;
+}
+
+.section-desc {
+    font-size: 1.1rem;
+    color: var(--text-color);
+    opacity: 0.8;
+    margin-top: 20px;
+}
+
+/* 表单样式 */
+.naming-form {
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: 15px;
+    border: 2px solid var(--border-color);
+    box-shadow: 0 4px 15px var(--shadow-color);
+    margin-bottom: 30px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+}
+
+.form-group input[type="text"] {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: inherit;
+    background: #FFFEF7;
+    transition: all 0.3s ease;
+}
+
+.form-group input[type="text"]:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 10px rgba(220, 20, 60, 0.2);
+    transform: scale(1.02);
+}
+
+.radio-group {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.radio-label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    padding: 10px 20px;
+    border: 2px solid var(--border-color);
+    border-radius: 25px;
+    background: #FFFEF7;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.radio-label:hover {
+    border-color: var(--accent-color);
+    transform: scale(1.05);
+}
+
+.radio-label input[type="radio"] {
+    margin-right: 8px;
+    accent-color: var(--accent-color);
+}
+
+.radio-label input[type="radio"]:checked + .radio-text {
+    color: var(--accent-color);
+    font-weight: 600;
+}
+
+/* 按钮样式 */
+.btn {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 25px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    text-transform: none;
+    display: inline-block;
+    text-decoration: none;
+    text-align: center;
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    box-shadow: 0 4px 15px var(--shadow-color);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--shadow-color);
+    background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* 结果容器样式 */
+.result-container {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 15px;
+    border: 2px solid var(--border-color);
+    box-shadow: 0 4px 15px var(--shadow-color);
+    margin-top: 20px;
+}
+
+.result-container h3 {
+    color: var(--primary-color);
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.name-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.name-item {
+    background: #FFFEF7;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.name-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px var(--shadow-color);
+}
+
+.name-text {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--accent-color);
+    margin-bottom: 10px;
+}
+
+.name-meaning {
+    font-size: 0.9rem;
+    color: var(--text-color);
+    opacity: 0.8;
+    line-height: 1.5;
+}
+
+/* 今日运势样式 */
+.fortune-today-content {
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: 15px;
+    border: 2px solid var(--border-color);
+    box-shadow: 0 4px 15px var(--shadow-color);
+    text-align: center;
+}
+
+.date-info {
+    margin-bottom: 30px;
+}
+
+.current-date {
+    font-size: 1.3rem;
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.lunar-date {
+    font-size: 1.1rem;
+    color: var(--text-color);
+    opacity: 0.7;
+}
+
+.fortune-result {
+    text-align: left;
+    margin-top: 20px;
+}
+
+/* 运势评分项样式优化 */
+.fortune-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 20px;
+    background: linear-gradient(135deg, #FFFEF7 0%, #FFF8DC 100%);
+    border-radius: 15px;
+    border: 2px solid var(--border-color);
+    box-shadow: 0 4px 15px var(--shadow-color);
+    transition: all 0.3s ease;
+}
+
+.fortune-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--shadow-color);
+    border-color: var(--secondary-color);
+}
+
+.fortune-label {
+    font-weight: 600;
+    color: var(--primary-color);
+    font-size: 1.1rem;
+    min-width: 100px;
+    margin-right: 20px;
+}
+
+.fortune-stars {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.fortune-stars .star {
+    width: 24px;
+    height: 24px;
+    background: #E5E5E5;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.fortune-stars .star.active {
+    background: linear-gradient(45deg, var(--secondary-color), #FFD700);
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 8px rgba(218, 165, 32, 0.6));
+}
+
+.fortune-stars .star:hover {
+    transform: scale(1.2);
+}
+
+.fortune-advice {
+    margin-top: 20px;
+    padding: 20px;
+    background: linear-gradient(135deg, #FFF8DC, #F5F5DC);
+    border-radius: 10px;
+    border-left: 4px solid var(--accent-color);
+}
+
+.fortune-advice h4 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+/* 星座运势样式 */
+.constellation-content {
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: 15px;
+    border: 2px solid var(--border-color);
+    box-shadow: 0 4px 15px var(--shadow-color);
+}
+
+.constellation-selector {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.constellation-selector label {
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-right: 15px;
+    font-size: 1.1rem;
+}
+
+.constellation-selector select {
+    padding: 12px 20px;
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: inherit;
+    background: #FFFEF7;
+    color: var(--text-color);
+    cursor: pointer;
+    min-width: 150px;
+}
+
+.constellation-selector select:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+.period-selector {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.period-btn {
+    padding: 12px 25px;
+    border: 2px solid var(--border-color);
+    background: #FFFEF7;
+    color: var(--text-color);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    font-weight: 500;
+}
+
+.period-btn:hover,
+.period-btn.active {
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border-color: transparent;
+    transform: scale(1.05);
+}
+
+.constellation-result {
+    margin-top: 20px;
+}
+
+.constellation-result h3 {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.constellation-fortune {
+    background: #FFFEF7;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+
+.constellation-advice {
+    margin-top: 20px;
+    padding: 20px;
+    background: linear-gradient(135deg, #FFF8DC, #F5F5DC);
+    border-radius: 10px;
+    border-left: 4px solid var(--accent-color);
+}
+
+.constellation-advice h4 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+/* 底部样式 */
+.footer {
+    text-align: center;
+    padding: 30px;
+    margin-top: 40px;
+    border-top: 2px solid var(--border-color);
+    color: var(--text-color);
+    opacity: 0.7;
+    background: linear-gradient(135deg, rgba(255, 248, 220, 0.5), rgba(245, 245, 220, 0.5));
+    border-radius: 10px;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .container {
+        margin: 10px;
+        padding: 15px;
+        border-radius: 15px;
+    }
+
+    .title {
+        font-size: 2.5rem;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+    }
+
+    .nav-list {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .nav-link {
+        padding: 12px 25px;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .naming-form,
+    .fortune-today-content,
+    .constellation-content {
+        padding: 25px;
+    }
+
+    .radio-group {
+        justify-content: center;
+    }
+
+    .name-list {
+        grid-template-columns: 1fr;
+    }
+
+    .fortune-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .fortune-label {
+        min-width: auto;
+    }
+
+    .period-selector {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .period-btn {
+        width: 200px;
+    }
+}
+
+@media (max-width: 480px) {
+    .title {
+        font-size: 2rem;
+    }
+
+    .naming-form,
+    .fortune-today-content,
+    .constellation-content {
+        padding: 20px;
+    }
+
+    .btn {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .section-header {
+        padding: 20px;
+    }
+}
+
+/* 运势详情样式 */
+.fortune-details {
+    margin-top: 25px;
+    background: linear-gradient(135deg, #FFF8DC, #F5F5DC);
+    border-radius: 10px;
+    padding: 20px;
+    border-left: 4px solid var(--accent-color);
+}
+
+.fortune-details h4 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.fortune-detail-item {
+    margin-bottom: 15px;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.fortune-detail-item strong {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.fortune-detail-item p {
+    margin-top: 5px;
+    line-height: 1.6;
+    color: var(--text-color);
+}
+
+.fortune-text {
+    margin-left: 10px;
+    font-weight: 600;
+    color: var(--accent-color);
+}
+
+/* 星座运势建议样式 */
+.constellation-suggestions {
+    margin-top: 20px;
+    background: #FFFEF7;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+
+.constellation-suggestions h4 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.suggestion-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.suggestion-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    background: linear-gradient(135deg, #FFF8DC, #F5F5DC);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.suggestion-item strong {
+    color: var(--primary-color);
+    font-weight: 600;
+    min-width: 80px;
+}
+
+.suggestion-item span {
+    color: var(--accent-color);
+    font-weight: 500;
+    text-align: right;
+    flex: 1;
+    margin-left: 10px;
+}
+
+/* 加载动画增强 */
+.loading {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200px 100%;
+    animation: shimmer 1.5s infinite;
+    padding: 20px;
+    border-radius: 10px;
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* 响应式设计增强 */
+@media (max-width: 768px) {
+    .fortune-detail-item {
+        padding: 10px;
+    }
+
+    .suggestion-list {
+        grid-template-columns: 1fr;
+    }
+
+    .suggestion-item {
+        flex-direction: column;
+        text-align: center;
+        gap: 5px;
+    }
+
+    .suggestion-item strong {
+        min-width: auto;
+    }
+
+    .suggestion-item span {
+        margin-left: 0;
+        text-align: center;
+    }
+}
+
+/* 动画效果 */
+@keyframes shimmer {
+    0% {
+        background-position: -200px 0;
+    }
+    100% {
+        background-position: calc(200px + 100%) 0;
+    }
+}
+
+/* 特殊效果 */
+.glow {
+    box-shadow: 0 0 20px var(--secondary-color);
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
